@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,10 +15,8 @@
   <style>
     :root {
       --bg: #080808;
-      --panel: rgba(18,18,18,.72);
       --white: #f0eeee;
-      --silver: #bcbcbc;
-      --muted: #898989;
+      --muted: #999;
       --line: rgba(220,220,220,.19);
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Inter", sans-serif;
@@ -52,17 +51,8 @@
     }
 
     ::selection {
-      background: #d7d7d7;
+      background: #ddd;
       color: #080808;
-    }
-
-    .page-noise {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .09;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
     }
 
     .background-art {
@@ -106,6 +96,15 @@
         0 -45px 80px #ffffff05;
     }
 
+    .page-noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .09;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    }
+
     .progress {
       position: fixed;
       z-index: 20;
@@ -122,7 +121,7 @@
     }
 
     header {
-      height: 78px;
+      min-height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -262,7 +261,7 @@
       font-family: var(--serif);
       font-size: 20px;
       font-style: italic;
-      line-height: 1.35;
+      line-height: 1.5;
     }
 
     .explore {
@@ -795,7 +794,10 @@
 
     window.addEventListener("scroll", () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = total > 0 ? (window.scrollY / total) * 100 : 0;
+      const percent = total > 0
+        ? (window.scrollY / total) * 100
+        : 0;
+
       progress.style.width = percent + "%";
     });
 
