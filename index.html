@@ -1,16 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080811">
-  <meta name="description" content="AeternumQQ — Personal biography and digital identity.">
+  <meta name="description" content="AeternumQQ — Personal identity and biography.">
   <title>AeternumQQ — Personal Universe</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -19,98 +18,148 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg: #080811;
+      --panel: #11111d;
+      --purple: #a78bfa;
+      --blue: #718cff;
+      --text: #f5f3ff;
+      --muted: #9691aa;
+      --border: rgba(255,255,255,.09);
+    }
+
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
     body {
       min-height: 100vh;
-      background: #080811;
-      color: #f5f3ff;
-      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
     }
 
-    body::before {
-      content: "";
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .progress {
       position: fixed;
-      width: 500px;
-      height: 500px;
-      background: #7544ff;
-      filter: blur(180px);
+      z-index: 20;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      box-shadow: 0 0 15px var(--purple);
+    }
+
+    .background-glow {
+      position: fixed;
+      z-index: -1;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(150px);
+      pointer-events: none;
       opacity: .16;
-      top: -240px;
-      right: -160px;
-      pointer-events: none;
-      z-index: -1;
+      animation: glow 12s ease-in-out infinite alternate;
     }
 
-    body::after {
-      content: "";
-      position: fixed;
-      width: 400px;
-      height: 400px;
+    .glow-one {
+      background: #7544ff;
+      top: -220px;
+      right: -150px;
+    }
+
+    .glow-two {
       background: #174bff;
-      filter: blur(180px);
-      opacity: .12;
-      bottom: -200px;
+      bottom: -250px;
       left: -150px;
-      pointer-events: none;
-      z-index: -1;
+      animation-delay: -5s;
+    }
+
+    @keyframes glow {
+      from { transform: translate(0,0) scale(1); }
+      to { transform: translate(-35px,35px) scale(1.2); }
     }
 
     .container {
-      width: min(100% - 40px, 900px);
-      margin: auto;
+      width: min(100% - 40px, 920px);
+      margin: 0 auto;
     }
 
     header {
-      height: 85px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #ffffff0d;
+      border-bottom: 1px solid var(--border);
     }
 
     .logo {
       font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -1px;
+      font-weight: 900;
+      letter-spacing: -1.3px;
     }
 
     .logo span {
-      color: #a78bfa;
+      color: var(--purple);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 11px;
+      transition: .25s;
+    }
+
+    nav a:hover {
+      color: var(--purple);
     }
 
     .header-label {
       color: #77738b;
-      font-size: 10px;
-      letter-spacing: 3px;
+      font-size: 9px;
+      letter-spacing: 2px;
     }
 
     main {
-      padding: 85px 0 70px;
+      padding: 90px 0 75px;
     }
 
-    .profile {
+    .hero {
       text-align: center;
       animation: appear .9s ease both;
     }
 
     .avatar {
-      width: 112px;
-      height: 112px;
+      width: 125px;
+      height: 125px;
       margin: 0 auto 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #30204e, #11101e);
-      border: 1px solid #a78bfa65;
-      box-shadow: 0 0 55px #8755ff35;
-      font-size: 45px;
-      font-weight: 800;
-      color: #c4b5fd;
+      display: grid;
+      place-items: center;
+      border-radius: 36px;
+      transform: rotate(-5deg);
+      background: linear-gradient(145deg, #34215c, #11101e);
+      border: 1px solid #a78bfa70;
+      box-shadow: 0 0 65px #8755ff35;
+      color: #d7c8ff;
+      font-size: 55px;
+      font-weight: 900;
+      transition: .4s;
+    }
+
+    .avatar:hover {
+      transform: rotate(0) scale(1.06);
     }
 
     .status {
@@ -118,13 +167,13 @@
       align-items: center;
       gap: 9px;
       padding: 9px 15px;
-      background: #171326;
+      margin-bottom: 25px;
       border: 1px solid #39304e;
       border-radius: 30px;
+      background: #171326;
       color: #c4b5fd;
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 2px;
-      margin-bottom: 25px;
     }
 
     .status-dot {
@@ -133,11 +182,16 @@
       border-radius: 50%;
       background: #a78bfa;
       box-shadow: 0 0 12px #a78bfa;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; }
     }
 
     h1 {
       font-size: clamp(45px, 9vw, 78px);
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: -5px;
       line-height: 1.1;
     }
@@ -150,113 +204,138 @@
     }
 
     .subtitle {
-      margin-top: 16px;
+      margin-top: 17px;
       color: #89859e;
-      font-size: 13px;
-      letter-spacing: 3px;
+      font-size: 12px;
+      letter-spacing: 4px;
       text-transform: uppercase;
     }
 
     .divider {
       width: 55px;
       height: 2px;
-      background: linear-gradient(90deg, #a78bfa, #648cff);
-      margin: 35px auto;
+      margin: 45px auto;
       border-radius: 10px;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
     }
 
-    .bio {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto;
-      animation: appear 1s .15s ease both;
+    .section {
+      margin-top: 65px;
+    }
+
+    .section-heading {
+      margin-bottom: 25px;
     }
 
     .section-label {
-      color: #a78bfa;
-      font-size: 10px;
+      margin-bottom: 13px;
+      color: var(--purple);
+      font-size: 9px;
       letter-spacing: 3px;
-      margin-bottom: 17px;
       text-transform: uppercase;
     }
 
-    .bio h2 {
-      font-size: 25px;
-      margin-bottom: 15px;
+    .section-heading h2 {
+      font-size: 27px;
       letter-spacing: -1px;
+    }
+
+    .bio {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
     }
 
     .bio p {
       color: #aaa6bd;
       font-size: 14px;
-      line-height: 1.9;
+      line-height: 2;
+    }
+
+    .bio strong {
+      color: #c4b5fd;
     }
 
     .cards {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 45px;
-      animation: appear 1s .3s ease both;
+      gap: 18px;
     }
 
     .card {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      min-height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
       background: linear-gradient(145deg, #191729, #10101a);
-      border: 1px solid #ffffff12;
-      border-radius: 18px;
-      padding: 25px;
-      transition: .3s;
+      transition: .35s;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      top: -75px;
+      right: -65px;
+      border-radius: 50%;
+      background: #a78bfa;
+      filter: blur(65px);
+      opacity: .15;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-7px);
       border-color: #a78bfa70;
-      box-shadow: 0 15px 40px #00000030;
+      box-shadow: 0 18px 45px #00000040;
     }
 
     .card-icon {
-      font-size: 25px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
+      font-size: 29px;
     }
 
     .card-label {
-      color: #8d87a5;
-      font-size: 10px;
-      letter-spacing: 2px;
       margin-bottom: 12px;
+      color: #8d87a5;
+      font-size: 9px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
     .card h3 {
-      font-size: 17px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 19px;
     }
 
     .card p {
       color: #aaa6bd;
       font-size: 12px;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
     .quote {
-      margin-top: 20px;
-      padding: 35px 25px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 65px;
+      padding: 42px 25px;
       text-align: center;
+      border: 1px solid #a78bfa30;
+      border-radius: 22px;
       background: linear-gradient(135deg, #1a1530, #11111d);
-      border: 1px solid #a78bfa25;
-      border-radius: 20px;
-      animation: appear 1s .45s ease both;
     }
 
     .quote-mark {
-      color: #a78bfa;
-      font-size: 35px;
       margin-bottom: 12px;
+      color: var(--purple);
+      font-size: 42px;
     }
 
     .quote p {
-      font-size: clamp(16px, 4vw, 22px);
-      font-weight: 600;
+      font-size: clamp(17px, 4vw, 23px);
+      font-weight: 700;
       line-height: 1.6;
       background: linear-gradient(90deg, #d6c6ff, #91a9ff);
       -webkit-background-clip: text;
@@ -265,25 +344,31 @@
     }
 
     .contact {
-      margin-top: 55px;
       text-align: center;
-      animation: appear 1s .6s ease both;
+      margin-top: 75px;
+    }
+
+    .contact p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .discord {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 12px;
-      padding: 16px 27px;
-      margin-top: 20px;
+      margin-top: 24px;
+      padding: 16px 25px;
+      border: 1px solid #8b7bff55;
       border-radius: 13px;
       background: linear-gradient(110deg, #7652dc, #5865f2);
       color: white;
       font-size: 13px;
-      font-weight: 600;
-      transition: .3s;
+      font-weight: 700;
+      cursor: pointer;
       box-shadow: 0 8px 35px #5865f230;
+      transition: .3s;
     }
 
     .discord:hover {
@@ -297,49 +382,91 @@
       fill: currentColor;
     }
 
+    #copy-status {
+      min-height: 20px;
+      margin-top: 13px;
+      color: #b9a5ff;
+      font-size: 11px;
+    }
+
     footer {
-      border-top: 1px solid #ffffff10;
-      padding: 27px 0;
+      min-height: 85px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 15px;
+      border-top: 1px solid var(--border);
       color: #77738b;
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 1px;
     }
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
     }
 
-    @media (max-width: 600px) {
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 32px, 920px);
+      }
+
+      header {
+        min-height: 72px;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 10px;
+      }
+
+      .header-label {
+        display: none;
+      }
+
       main {
-        padding: 65px 0 55px;
+        padding: 65px 0 60px;
       }
 
       h1 {
         letter-spacing: -3px;
       }
 
+      .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
       .cards {
         grid-template-columns: 1fr;
       }
 
-      .header-label {
-        font-size: 8px;
-        letter-spacing: 1px;
+      .card {
+        min-height: auto;
+      }
+
+      .section-heading h2 {
+        font-size: 24px;
       }
 
       footer {
         flex-direction: column;
-        gap: 12px;
+        justify-content: center;
+        padding: 25px 0;
         text-align: center;
       }
     }
@@ -350,20 +477,33 @@
         transition: none !important;
         scroll-behavior: auto !important;
       }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="progress" id="progress"></div>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
 
   <header class="container">
     <a class="logo" href="#">Aeternum<span>QQ</span></a>
-    <div class="header-label">PERSONAL IDENTITY</div>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#activity">Activity</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main class="container">
 
-    <section class="profile">
+    <section class="hero">
       <div class="avatar">A</div>
 
       <div class="status">
@@ -372,74 +512,78 @@
       </div>
 
       <h1>Aeternum<span>QQ</span></h1>
-
       <p class="subtitle">Beyond the ordinary.</p>
     </section>
 
     <div class="divider"></div>
 
-    <section class="bio">
+    <section class="bio section reveal" id="about">
       <div class="section-label">01 / Biography</div>
-      <h2>About Me</h2>
+      <div class="section-heading">
+        <h2>About Me</h2>
+      </div>
 
       <p>
         Founder of the Discord server
-        <strong style="color:#c4b5fd;">Social Universe.</strong>
+        <strong>Social Universe.</strong>
         <br>
         Building communities, developing ideas
         and exploring the digital world.
       </p>
     </section>
 
-    <section class="cards">
+    <section class="section reveal" id="activity">
+      <div class="section-heading">
+        <div class="section-label">02 / Interests & Projects</div>
+        <h2>What Defines Me</h2>
+      </div>
 
-      <article class="card">
-        <div class="card-icon">🌌</div>
-        <div class="card-label">My Activity</div>
-        <h3>Social Universe</h3>
-        <p>
-          Founder of a Discord community
-          focused on communication,
-          interaction and development.
-        </p>
-      </article>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">🌌</div>
+          <div class="card-label">My Project</div>
+          <h3>Social Universe</h3>
+          <p>
+            Founder of a Discord community
+            focused on communication,
+            interaction and development.
+          </p>
+        </article>
 
-      <article class="card">
-        <div class="card-icon">⌕</div>
-        <div class="card-label">My Interest</div>
-        <h3>OSINT</h3>
-        <p>
-          Open-source intelligence.
-          An interest in publicly available
-          information and digital research.
-        </p>
-      </article>
-
+        <article class="card">
+          <div class="card-icon">⌕</div>
+          <div class="card-label">My Interest</div>
+          <h3>OSINT</h3>
+          <p>
+            Open-source intelligence.
+            An interest in publicly available
+            information and digital research.
+          </p>
+        </article>
+      </div>
     </section>
 
-    <section class="quote">
+    <section class="quote section reveal">
       <div class="quote-mark">“</div>
-      <p>
-        Everything that kills us, we buy.
-      </p>
+      <p>Everything that kills us, we buy.</p>
     </section>
 
-    <section class="contact">
-      <div class="section-label">02 / Contact</div>
-      <h2>Let's Connect.</h2>
+    <section class="contact reveal" id="contact">
+      <div class="section-label">03 / Contact</div>
+      <div class="section-heading">
+        <h2>Let's Connect.</h2>
+      </div>
 
-      <a
-        class="discord"
-        href="https://discord.com/users/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Discord profile"
-      >
+      <p>Find me on Discord.</p>
+
+      <button class="discord" id="copy-discord" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19.7 5.3A19.3 19.3 0 0 0 15 3.8l-.6 1.3a17.7 17.7 0 0 0-4.8 0L9 3.8a19.3 19.3 0 0 0-4.7 1.5C1.3 9.7.5 14.1.9 18.4a19.5 19.5 0 0 0 5.8 2.9l1.2-2a12.7 12.7 0 0 1-1.9-.9l.5-.4a13.9 13.9 0 0 0 11 0l.5.4a12.7 12.7 0 0 1-1.9.9l1.2 2a19.5 19.5 0 0 0 5.8-2.9c.5-5-.8-9.4-3.4-13.1ZM8.7 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
         </svg>
-        <span>@aeternumqq</span>
-      </a>
+        <span>@aeternumqq · Copy</span>
+      </button>
+
+      <div id="copy-status" aria-live="polite"></div>
     </section>
 
   </main>
@@ -449,5 +593,39 @@
     <span>BEYOND THE ORDINARY.</span>
   </footer>
 
+  <script>
+    const progress = document.getElementById("progress");
+
+    window.addEventListener("scroll", () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = total > 0 ? (window.scrollY / total) * 100 : 0;
+      progress.style.width = percent + "%";
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    const copyButton = document.getElementById("copy-discord");
+    const copyStatus = document.getElementById("copy-status");
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("@aeternumqq");
+        copyStatus.textContent = "Discord username copied!";
+      } catch {
+        copyStatus.textContent = "Username: @aeternumqq";
+      }
+    });
+  </script>
 </body>
 </html>
