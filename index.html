@@ -3,42 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080811">
-  <meta name="description" content="AeternumQQ — Personal identity and biography.">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="AeternumQQ — Personal Universe">
   <title>AeternumQQ — Personal Universe</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #080808;
+      --panel: rgba(18,18,18,.72);
+      --white: #f0eeee;
+      --silver: #bcbcbc;
+      --muted: #898989;
+      --line: rgba(220,220,220,.19);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", sans-serif;
     }
 
-    :root {
-      --bg: #080811;
-      --panel: #11111d;
-      --purple: #a78bfa;
-      --blue: #718cff;
-      --text: #f5f3ff;
-      --muted: #9691aa;
-      --border: rgba(255,255,255,.09);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 90px;
     }
 
     body {
       min-height: 100vh;
       overflow-x: hidden;
       background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
+      color: var(--white);
+      font-family: var(--sans);
     }
 
     a {
@@ -46,365 +47,464 @@
       text-decoration: none;
     }
 
+    button {
+      font: inherit;
+    }
+
+    ::selection {
+      background: #d7d7d7;
+      color: #080808;
+    }
+
+    .page-noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .09;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    }
+
+    .background-art {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 75% 30%, #33333335, transparent 35%),
+        radial-gradient(ellipse at 10% 85%, #24242450, transparent 35%),
+        #080808;
+    }
+
+    .background-art::before,
+    .background-art::after {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 45%;
+      left: -10%;
+      border: 1px solid #ffffff0b;
+      border-radius: 50%;
+      transform: rotate(-13deg);
+      filter: blur(1px);
+    }
+
+    .background-art::before {
+      top: 35%;
+      box-shadow:
+        0 -18px 30px #ffffff08,
+        0 -38px 70px #ffffff06,
+        0 -60px 100px #ffffff04;
+    }
+
+    .background-art::after {
+      top: 53%;
+      transform: rotate(12deg);
+      box-shadow:
+        0 -20px 35px #ffffff08,
+        0 -45px 80px #ffffff05;
+    }
+
     .progress {
       position: fixed;
       z-index: 20;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 2px;
       width: 0;
-      background: linear-gradient(90deg, var(--purple), var(--blue));
-      box-shadow: 0 0 15px var(--purple);
-    }
-
-    .background-glow {
-      position: fixed;
-      z-index: -1;
-      width: 450px;
-      height: 450px;
-      border-radius: 50%;
-      filter: blur(150px);
-      pointer-events: none;
-      opacity: .16;
-      animation: glow 12s ease-in-out infinite alternate;
-    }
-
-    .glow-one {
-      background: #7544ff;
-      top: -220px;
-      right: -150px;
-    }
-
-    .glow-two {
-      background: #174bff;
-      bottom: -250px;
-      left: -150px;
-      animation-delay: -5s;
-    }
-
-    @keyframes glow {
-      from { transform: translate(0,0) scale(1); }
-      to { transform: translate(-35px,35px) scale(1.2); }
+      background: linear-gradient(90deg, #777, #fff, #777);
     }
 
     .container {
-      width: min(100% - 40px, 920px);
-      margin: 0 auto;
+      width: min(1200px, calc(100% - 64px));
+      margin: auto;
     }
 
     header {
-      min-height: 82px;
+      height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
-    .logo {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: -1.3px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-style: italic;
+      white-space: nowrap;
     }
 
-    .logo span {
-      color: var(--purple);
+    .brand-symbol {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-right: 1px solid var(--line);
+      padding-right: 14px;
+    }
+
+    .brand-symbol svg {
+      width: 36px;
+      height: 36px;
     }
 
     nav {
       display: flex;
+      gap: 38px;
       align-items: center;
-      gap: 27px;
     }
 
     nav a {
-      color: var(--muted);
-      font-size: 11px;
-      transition: .25s;
+      position: relative;
+      color: #aaa;
+      font-size: 12px;
+      transition: color .3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #fff;
+      transition: width .3s;
     }
 
     nav a:hover {
-      color: var(--purple);
+      color: #fff;
     }
 
-    .header-label {
-      color: #77738b;
-      font-size: 9px;
-      letter-spacing: 2px;
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .moon {
+      width: 44px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      display: grid;
+      place-items: center;
+      color: #ddd;
+      font-size: 17px;
     }
 
     main {
-      padding: 90px 0 75px;
+      padding-top: 75px;
     }
 
     .hero {
-      text-align: center;
-      animation: appear .9s ease both;
-    }
-
-    .avatar {
-      width: 125px;
-      height: 125px;
-      margin: 0 auto 28px;
+      min-height: 405px;
       display: grid;
-      place-items: center;
-      border-radius: 36px;
-      transform: rotate(-5deg);
-      background: linear-gradient(145deg, #34215c, #11101e);
-      border: 1px solid #a78bfa70;
-      box-shadow: 0 0 65px #8755ff35;
-      color: #d7c8ff;
-      font-size: 55px;
-      font-weight: 900;
-      transition: .4s;
-    }
-
-    .avatar:hover {
-      transform: rotate(0) scale(1.06);
-    }
-
-    .status {
-      display: inline-flex;
+      grid-template-columns: 1.15fr .85fr;
       align-items: center;
-      gap: 9px;
-      padding: 9px 15px;
-      margin-bottom: 25px;
-      border: 1px solid #39304e;
-      border-radius: 30px;
-      background: #171326;
-      color: #c4b5fd;
-      font-size: 9px;
-      letter-spacing: 2px;
+      gap: 30px;
+      position: relative;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #a78bfa;
-      box-shadow: 0 0 12px #a78bfa;
-      animation: pulse 2s infinite;
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 20px 0 40px;
+      animation: rise 1s ease both;
     }
 
-    @keyframes pulse {
-      50% { opacity: .35; }
-    }
-
-    h1 {
-      font-size: clamp(45px, 9vw, 78px);
-      font-weight: 900;
-      letter-spacing: -5px;
-      line-height: 1.1;
-    }
-
-    h1 span {
-      background: linear-gradient(100deg, #c4a7ff, #688aff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .subtitle {
-      margin-top: 17px;
-      color: #89859e;
-      font-size: 12px;
-      letter-spacing: 4px;
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      color: #bdbdbd;
+      font-size: 10px;
+      letter-spacing: 5px;
       text-transform: uppercase;
     }
 
-    .divider {
-      width: 55px;
-      height: 2px;
-      margin: 45px auto;
-      border-radius: 10px;
-      background: linear-gradient(90deg, var(--purple), var(--blue));
+    .eyebrow::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 220px;
+      background: var(--line);
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-family: var(--serif);
+      font-size: clamp(68px, 9vw, 125px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -5px;
+      line-height: .95;
+      white-space: nowrap;
+      text-shadow: 0 0 35px #ffffff16;
+    }
+
+    .tagline {
+      margin-top: 24px;
+      color: #dedede;
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      margin-top: 28px;
+      max-width: 420px;
+      color: #aaa;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 30px;
+      padding: 14px 24px;
+      border: 1px solid #aaa;
+      border-radius: 30px;
+      color: #eee;
+      background: transparent;
+      font-family: var(--serif);
+      font-size: 17px;
+      transition: .3s;
+    }
+
+    .explore:hover {
+      color: #080808;
+      background: #eee;
+    }
+
+    .explore span {
+      font-family: var(--sans);
+      font-size: 19px;
+    }
+
+    .emblem-area {
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      animation: fade 1.6s ease both;
+    }
+
+    .emblem {
+      width: min(100%, 370px);
+      filter: drop-shadow(0 0 30px #ffffff22);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .emblem circle,
+    .emblem ellipse,
+    .emblem line,
+    .emblem path {
+      fill: none;
+      stroke: #c9c9c9;
+      stroke-width: .8;
+    }
+
+    .emblem .bright {
+      stroke: #fff;
+      stroke-width: 1.5;
+    }
+
+    .emblem .star {
+      fill: #fff;
+      stroke: none;
+      filter: drop-shadow(0 0 8px #fff);
     }
 
     .section {
       margin-top: 65px;
+      scroll-margin-top: 100px;
     }
 
-    .section-heading {
-      margin-bottom: 25px;
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
     }
 
-    .section-label {
-      margin-bottom: 13px;
-      color: var(--purple);
-      font-size: 9px;
+    .section-number {
+      color: #aaa;
+      font-size: 10px;
       letter-spacing: 3px;
-      text-transform: uppercase;
     }
 
-    .section-heading h2 {
-      font-size: 27px;
-      letter-spacing: -1px;
+    .section-title h2 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      font-style: italic;
     }
 
-    .bio {
-      max-width: 680px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .bio p {
-      color: #aaa6bd;
-      font-size: 14px;
-      line-height: 2;
-    }
-
-    .bio strong {
-      color: #c4b5fd;
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
     }
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
     }
 
     .card {
-      position: relative;
-      overflow: hidden;
-      padding: 28px;
-      min-height: 220px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: linear-gradient(145deg, #191729, #10101a);
+      min-height: 170px;
+      padding: 26px 23px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ffffff08, #ffffff02);
+      backdrop-filter: blur(8px);
       transition: .35s;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      width: 130px;
-      height: 130px;
-      top: -75px;
-      right: -65px;
-      border-radius: 50%;
-      background: #a78bfa;
-      filter: blur(65px);
-      opacity: .15;
-    }
-
     .card:hover {
-      transform: translateY(-7px);
-      border-color: #a78bfa70;
-      box-shadow: 0 18px 45px #00000040;
+      transform: translateY(-5px);
+      border-color: #aaa9;
+      background: #ffffff0c;
     }
 
     .card-icon {
-      margin-bottom: 22px;
-      font-size: 29px;
-    }
-
-    .card-label {
-      margin-bottom: 12px;
-      color: #8d87a5;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      min-width: 45px;
+      color: #d0d0d0;
+      font-size: 28px;
+      font-family: var(--serif);
+      text-align: center;
     }
 
     .card h3 {
-      margin-bottom: 12px;
-      font-size: 19px;
+      margin-bottom: 9px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      font-style: italic;
     }
 
     .card p {
-      color: #aaa6bd;
-      font-size: 12px;
-      line-height: 1.9;
+      color: #aaa;
+      font-size: 11px;
+      line-height: 1.8;
     }
 
     .quote {
-      position: relative;
-      overflow: hidden;
       margin-top: 65px;
-      padding: 42px 25px;
+      padding: 35px 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       text-align: center;
-      border: 1px solid #a78bfa30;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #1a1530, #11111d);
     }
 
     .quote-mark {
-      margin-bottom: 12px;
-      color: var(--purple);
-      font-size: 42px;
+      color: #aaa;
+      font-family: var(--serif);
+      font-size: 46px;
+      line-height: .8;
     }
 
     .quote p {
-      font-size: clamp(17px, 4vw, 23px);
-      font-weight: 700;
-      line-height: 1.6;
-      background: linear-gradient(90deg, #d6c6ff, #91a9ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      margin-top: 8px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 4vw, 38px);
+      font-style: italic;
+      color: #ddd;
+    }
+
+    .quote small {
+      display: block;
+      margin-top: 12px;
+      color: #888;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: italic;
     }
 
     .contact {
-      text-align: center;
-      margin-top: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding: 35px 0 55px;
+      scroll-margin-top: 100px;
+    }
+
+    .contact h2 {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 500;
+      font-style: italic;
     }
 
     .contact p {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 13px;
+      margin-top: 7px;
+      color: #999;
+      font-size: 12px;
     }
 
-    .discord {
+    .discord-button {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 24px;
-      padding: 16px 25px;
-      border: 1px solid #8b7bff55;
-      border-radius: 13px;
-      background: linear-gradient(110deg, #7652dc, #5865f2);
-      color: white;
-      font-size: 13px;
-      font-weight: 700;
+      gap: 15px;
+      padding: 14px 24px;
+      border: 1px solid #aaa;
+      border-radius: 30px;
+      color: #eee;
+      background: #ffffff08;
       cursor: pointer;
-      box-shadow: 0 8px 35px #5865f230;
       transition: .3s;
     }
 
-    .discord:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px #5865f255;
-    }
-
-    .discord svg {
-      width: 21px;
-      height: 21px;
-      fill: currentColor;
+    .discord-button:hover {
+      color: #080808;
+      background: #eee;
     }
 
     #copy-status {
-      min-height: 20px;
-      margin-top: 13px;
-      color: #b9a5ff;
+      min-height: 18px;
+      margin-top: 10px;
+      color: #bbb;
       font-size: 11px;
+      text-align: right;
     }
 
     footer {
-      min-height: 85px;
+      min-height: 75px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 15px;
-      border-top: 1px solid var(--border);
-      color: #77738b;
-      font-size: 9px;
-      letter-spacing: 1px;
+      border-top: 1px solid var(--line);
+      color: #888;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    .footer-star {
+      color: #ccc;
+      font-size: 25px;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(25px);
-      transition: opacity .7s ease, transform .7s ease;
+      transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease;
     }
 
     .reveal.visible {
@@ -412,43 +512,88 @@
       transform: translateY(0);
     }
 
-    @keyframes appear {
+    @keyframes rise {
       from { opacity: 0; transform: translateY(25px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 650px) {
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @media (max-width: 800px) {
       .container {
-        width: min(100% - 32px, 920px);
+        width: calc(100% - 36px);
       }
 
       header {
-        min-height: 72px;
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 12px 0;
+      }
+
+      .brand {
+        font-size: 25px;
       }
 
       nav {
-        gap: 13px;
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 0 4px;
       }
 
       nav a {
-        font-size: 10px;
+        font-size: 11px;
       }
 
-      .header-label {
-        display: none;
+      .moon {
+        margin-left: auto;
       }
 
       main {
-        padding: 65px 0 60px;
+        padding-top: 45px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .hero-copy {
+        padding-bottom: 0;
       }
 
       h1 {
+        font-size: clamp(55px, 13vw, 90px);
         letter-spacing: -3px;
+        white-space: normal;
       }
 
-      .subtitle {
-        font-size: 10px;
-        letter-spacing: 2px;
+      .tagline {
+        font-size: 14px;
+        letter-spacing: 5px;
+      }
+
+      .intro {
+        font-size: 18px;
+      }
+
+      .emblem-area {
+        min-height: 260px;
+      }
+
+      .emblem {
+        width: 250px;
       }
 
       .cards {
@@ -456,18 +601,38 @@
       }
 
       .card {
-        min-height: auto;
+        min-height: 135px;
       }
 
-      .section-heading h2 {
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      #copy-status {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .eyebrow {
+        letter-spacing: 3px;
+      }
+
+      .section-title h2 {
         font-size: 24px;
       }
 
+      .brand-symbol {
+        width: 40px;
+      }
+
+      .brand-symbol svg {
+        width: 29px;
+      }
+
       footer {
-        flex-direction: column;
-        justify-content: center;
-        padding: 25px 0;
-        text-align: center;
+        font-size: 12px;
       }
     }
 
@@ -488,109 +653,141 @@
 
 <body>
   <div class="progress" id="progress"></div>
-  <div class="background-glow glow-one"></div>
-  <div class="background-glow glow-two"></div>
+  <div class="background-art"></div>
+  <div class="page-noise"></div>
 
   <header class="container">
-    <a class="logo" href="#">Aeternum<span>QQ</span></a>
+    <a class="brand" href="#top">
+      <span class="brand-symbol">
+        <svg viewBox="0 0 50 50" fill="none" aria-hidden="true">
+          <path d="M8 38 L24 7 L39 38 M15 25 H34" stroke="#ddd" stroke-width="1.2"/>
+          <path d="M5 42 H43" stroke="#777" stroke-width=".6"/>
+          <circle cx="39" cy="12" r="2" fill="#eee"/>
+        </svg>
+      </span>
+      <span>AeternumQQ</span>
+    </a>
 
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#activity">Activity</a>
+      <a href="#projects">Projects</a>
+      <a href="#interests">Interests</a>
       <a href="#contact">Contact</a>
     </nav>
+
+    <div class="moon" aria-hidden="true">☾</div>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
 
     <section class="hero">
-      <div class="avatar">A</div>
+      <div class="hero-copy">
+        <div class="eyebrow">Personal Universe</div>
 
-      <div class="status">
-        <span class="status-dot"></span>
-        PERSONAL SPACE
+        <h1>AeternumQQ</h1>
+
+        <div class="tagline">Dream. Create. Achieve.</div>
+
+        <p class="intro">
+          Founder of Social Universe.<br>
+          OSINT enthusiast and seeker of knowledge
+          in the digital world.
+        </p>
+
+        <a class="explore" href="#about">
+          Explore More <span>→</span>
+        </a>
       </div>
 
-      <h1>Aeternum<span>QQ</span></h1>
-      <p class="subtitle">Beyond the ordinary.</p>
+      <div class="emblem-area">
+        <svg class="emblem" viewBox="0 0 400 400" aria-label="Abstract orbital star emblem">
+          <circle cx="200" cy="200" r="128"/>
+          <circle cx="200" cy="200" r="95" opacity=".55"/>
+          <circle cx="200" cy="200" r="62" opacity=".35"/>
+          <ellipse cx="200" cy="200" rx="165" ry="62" transform="rotate(-32 200 200)"/>
+          <ellipse cx="200" cy="200" rx="165" ry="62" transform="rotate(58 200 200)" opacity=".55"/>
+          <path class="bright" d="M200 25 V375 M25 200 H375"/>
+          <path class="bright" d="M200 150 L212 188 L250 200 L212 212 L200 250 L188 212 L150 200 L188 188 Z"/>
+          <path d="M200 5 L205 17 L200 29 L195 17 Z"/>
+          <path d="M200 371 L205 383 L200 395 L195 383 Z"/>
+          <circle class="star" cx="200" cy="200" r="5"/>
+          <circle class="star" cx="77" cy="132" r="3"/>
+          <circle class="star" cx="323" cy="268" r="3"/>
+          <circle class="star" cx="305" cy="90" r="2"/>
+          <circle class="star" cx="95" cy="310" r="2"/>
+        </svg>
+      </div>
     </section>
 
-    <div class="divider"></div>
-
-    <section class="bio section reveal" id="about">
-      <div class="section-label">01 / Biography</div>
-      <div class="section-heading">
+    <section class="section reveal" id="about">
+      <div class="section-title">
+        <span class="section-number">01 /</span>
         <h2>About Me</h2>
-      </div>
-
-      <p>
-        Founder of the Discord server
-        <strong>Social Universe.</strong>
-        <br>
-        Building communities, developing ideas
-        and exploring the digital world.
-      </p>
-    </section>
-
-    <section class="section reveal" id="activity">
-      <div class="section-heading">
-        <div class="section-label">02 / Interests & Projects</div>
-        <h2>What Defines Me</h2>
       </div>
 
       <div class="cards">
         <article class="card">
-          <div class="card-icon">🌌</div>
-          <div class="card-label">My Project</div>
-          <h3>Social Universe</h3>
-          <p>
-            Founder of a Discord community
-            focused on communication,
-            interaction and development.
-          </p>
+          <div class="card-icon">◇</div>
+          <div>
+            <h3>Who I Am</h3>
+            <p>
+              Building communities, exploring ideas
+              and pursuing knowledge.
+            </p>
+          </div>
         </article>
 
-        <article class="card">
+        <article class="card" id="projects">
+          <div class="card-icon">⌘</div>
+          <div>
+            <h3>My Projects</h3>
+            <p>
+              Social Universe — a community project
+              built around communication and development.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" id="interests">
           <div class="card-icon">⌕</div>
-          <div class="card-label">My Interest</div>
-          <h3>OSINT</h3>
-          <p>
-            Open-source intelligence.
-            An interest in publicly available
-            information and digital research.
-          </p>
+          <div>
+            <h3>My Interests</h3>
+            <p>
+              OSINT, technology, digital research
+              and self-development.
+            </p>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="quote section reveal">
+    <section class="quote reveal">
       <div class="quote-mark">“</div>
       <p>Everything that kills us, we buy.</p>
+      <small>— AeternumQQ</small>
     </section>
 
     <section class="contact reveal" id="contact">
-      <div class="section-label">03 / Contact</div>
-      <div class="section-heading">
+      <div>
+        <div class="section-number">02 / CONTACT</div>
         <h2>Let's Connect.</h2>
+        <p>Find me on Discord.</p>
       </div>
 
-      <p>Find me on Discord.</p>
-
-      <button class="discord" id="copy-discord" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M19.7 5.3A19.3 19.3 0 0 0 15 3.8l-.6 1.3a17.7 17.7 0 0 0-4.8 0L9 3.8a19.3 19.3 0 0 0-4.7 1.5C1.3 9.7.5 14.1.9 18.4a19.5 19.5 0 0 0 5.8 2.9l1.2-2a12.7 12.7 0 0 1-1.9-.9l.5-.4a13.9 13.9 0 0 0 11 0l.5.4a12.7 12.7 0 0 1-1.9.9l1.2 2a19.5 19.5 0 0 0 5.8-2.9c.5-5-.8-9.4-3.4-13.1ZM8.7 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
-        </svg>
-        <span>@aeternumqq · Copy</span>
-      </button>
-
-      <div id="copy-status" aria-live="polite"></div>
+      <div>
+        <button class="discord-button" id="copy-discord" type="button">
+          ◈ <span>@aeternumqq</span> <span>Copy ↗</span>
+        </button>
+        <div id="copy-status" aria-live="polite"></div>
+      </div>
     </section>
 
   </main>
 
   <footer class="container">
-    <span>© 2026 AeternumQQ</span>
-    <span>BEYOND THE ORDINARY.</span>
+    <span>© 2026 AeternumQQ. All rights reserved.</span>
+    <span class="footer-star">✧</span>
+    <span>Personal Universe</span>
   </footer>
 
   <script>
@@ -621,9 +818,9 @@
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText("@aeternumqq");
-        copyStatus.textContent = "Discord username copied!";
+        copyStatus.textContent = "Username copied.";
       } catch {
-        copyStatus.textContent = "Username: @aeternumqq";
+        copyStatus.textContent = "Discord username: @aeternumqq";
       }
     });
   </script>
