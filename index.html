@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080811">
+  <meta name="description" content="AeternumQQ — Personal biography and digital identity.">
+  <title>AeternumQQ — Personal Universe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080811;
+      color: #f5f3ff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: #7544ff;
+      filter: blur(180px);
+      opacity: .16;
+      top: -240px;
+      right: -160px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: #174bff;
+      filter: blur(180px);
+      opacity: .12;
+      bottom: -200px;
+      left: -150px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(100% - 40px, 900px);
+      margin: auto;
+    }
+
+    header {
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff0d;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #a78bfa;
+    }
+
+    .header-label {
+      color: #77738b;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    main {
+      padding: 85px 0 70px;
+    }
+
+    .profile {
+      text-align: center;
+      animation: appear .9s ease both;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #30204e, #11101e);
+      border: 1px solid #a78bfa65;
+      box-shadow: 0 0 55px #8755ff35;
+      font-size: 45px;
+      font-weight: 800;
+      color: #c4b5fd;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      background: #171326;
+      border: 1px solid #39304e;
+      border-radius: 30px;
+      color: #c4b5fd;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a78bfa;
+      box-shadow: 0 0 12px #a78bfa;
+    }
+
+    h1 {
+      font-size: clamp(45px, 9vw, 78px);
+      font-weight: 800;
+      letter-spacing: -5px;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      background: linear-gradient(100deg, #c4a7ff, #688aff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 16px;
+      color: #89859e;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 55px;
+      height: 2px;
+      background: linear-gradient(90deg, #a78bfa, #648cff);
+      margin: 35px auto;
+      border-radius: 10px;
+    }
+
+    .bio {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+      animation: appear 1s .15s ease both;
+    }
+
+    .section-label {
+      color: #a78bfa;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 17px;
+      text-transform: uppercase;
+    }
+
+    .bio h2 {
+      font-size: 25px;
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .bio p {
+      color: #aaa6bd;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 45px;
+      animation: appear 1s .3s ease both;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #191729, #10101a);
+      border: 1px solid #ffffff12;
+      border-radius: 18px;
+      padding: 25px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #a78bfa70;
+      box-shadow: 0 15px 40px #00000030;
+    }
+
+    .card-icon {
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      color: #8d87a5;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #aaa6bd;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .quote {
+      margin-top: 20px;
+      padding: 35px 25px;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1530, #11111d);
+      border: 1px solid #a78bfa25;
+      border-radius: 20px;
+      animation: appear 1s .45s ease both;
+    }
+
+    .quote-mark {
+      color: #a78bfa;
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .quote p {
+      font-size: clamp(16px, 4vw, 22px);
+      font-weight: 600;
+      line-height: 1.6;
+      background: linear-gradient(90deg, #d6c6ff, #91a9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .contact {
+      margin-top: 55px;
+      text-align: center;
+      animation: appear 1s .6s ease both;
+    }
+
+    .discord {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 27px;
+      margin-top: 20px;
+      border-radius: 13px;
+      background: linear-gradient(110deg, #7652dc, #5865f2);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .3s;
+      box-shadow: 0 8px 35px #5865f230;
+    }
+
+    .discord:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px #5865f255;
+    }
+
+    .discord svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    footer {
+      border-top: 1px solid #ffffff10;
+      padding: 27px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #77738b;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 65px 0 55px;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .header-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="container">
+    <a class="logo" href="#">Aeternum<span>QQ</span></a>
+    <div class="header-label">PERSONAL IDENTITY</div>
+  </header>
+
+  <main class="container">
+
+    <section class="profile">
+      <div class="avatar">A</div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        PERSONAL SPACE
+      </div>
+
+      <h1>Aeternum<span>QQ</span></h1>
+
+      <p class="subtitle">Beyond the ordinary.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="bio">
+      <div class="section-label">01 / Biography</div>
+      <h2>About Me</h2>
+
+      <p>
+        Founder of the Discord server
+        <strong style="color:#c4b5fd;">Social Universe.</strong>
+        <br>
+        Building communities, developing ideas
+        and exploring the digital world.
+      </p>
+    </section>
+
+    <section class="cards">
+
+      <article class="card">
+        <div class="card-icon">🌌</div>
+        <div class="card-label">My Activity</div>
+        <h3>Social Universe</h3>
+        <p>
+          Founder of a Discord community
+          focused on communication,
+          interaction and development.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">⌕</div>
+        <div class="card-label">My Interest</div>
+        <h3>OSINT</h3>
+        <p>
+          Open-source intelligence.
+          An interest in publicly available
+          information and digital research.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="quote">
+      <div class="quote-mark">“</div>
+      <p>
+        Everything that kills us, we buy.
+      </p>
+    </section>
+
+    <section class="contact">
+      <div class="section-label">02 / Contact</div>
+      <h2>Let's Connect.</h2>
+
+      <a
+        class="discord"
+        href="https://discord.com/users/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Discord profile"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.7 5.3A19.3 19.3 0 0 0 15 3.8l-.6 1.3a17.7 17.7 0 0 0-4.8 0L9 3.8a19.3 19.3 0 0 0-4.7 1.5C1.3 9.7.5 14.1.9 18.4a19.5 19.5 0 0 0 5.8 2.9l1.2-2a12.7 12.7 0 0 1-1.9-.9l.5-.4a13.9 13.9 0 0 0 11 0l.5.4a12.7 12.7 0 0 1-1.9.9l1.2 2a19.5 19.5 0 0 0 5.8-2.9c.5-5-.8-9.4-3.4-13.1ZM8.7 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
+        </svg>
+        <span>@aeternumqq</span>
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <span>© 2026 AeternumQQ</span>
+    <span>BEYOND THE ORDINARY.</span>
+  </footer>
+
+</body>
+</html>
